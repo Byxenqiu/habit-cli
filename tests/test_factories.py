@@ -126,3 +126,12 @@ def test_longest_run_naive_matches_set_based_result():
 def test_week_completions_respects_seven_day_window(today):
     habit = {"dates": ["2026-12-22", "2026-12-23", "2026-12-29"]}
     assert week_completions(habit, today) == 2
+
+
+def test_category_filter_unknown_category_returns_empty(sample_habits):
+    assert create_category_filter("спорт")(sample_habits) == []
+
+
+def test_streak_filter_preserves_original_order(sample_habits):
+    result = [habit["name"] for habit in create_streak_filter(0)(sample_habits)]
+    assert result == [habit["name"] for habit in sample_habits]
